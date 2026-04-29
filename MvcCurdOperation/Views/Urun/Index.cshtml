@@ -1,0 +1,37 @@
+﻿@model IEnumerable<MvcCurdOperation.Models.Urun>
+
+<h2>Urunler</h2>
+
+<a asp-action="Create">Yeni Urun Ekle</a>
+
+<hr>
+
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Urun Adi</th>
+            <th>Fiyat</th>
+            <th>Stok</th>
+            <th>Kategori</th>
+            <th>Islemler</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.UrunAdi</td>
+                <td>@item.Fiyat.ToString("C")</td>
+                <td>@item.Stok</td>
+                <td>@item.Kategori?.KategoriAdi</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Duzenle</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>iyor</h2>
